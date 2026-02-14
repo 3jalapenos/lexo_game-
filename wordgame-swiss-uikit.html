@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEXO — Swiss UI Kit · iPhone Word Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:#FFFFFF; --ink:#1A1A1A; --ink-60:#1A1A1A99; --ink-30:#1A1A1A4D;
+  --ink-10:#1A1A1A1A; --ink-05:#1A1A1A0D;
+  --accent:#D94F3D; --accent-line:rgba(217,79,61,0.18); --accent-faint:rgba(217,79,61,0.07);
+  --blue:#2B5CE6; --blue-faint:rgba(43,92,230,0.07);
+  --green:#2D7A4F; --green-faint:rgba(45,122,79,0.07);
+  --amber:#B8850A; --amber-faint:rgba(184,133,10,0.07);
+  --sans:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace; --serif:'DM Serif Display',serif;
+  --phone-w:390px; --phone-h:844px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:#F4F3EF;}
+body{font-family:var(--sans);font-size:14px;color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+.page{max-width:1440px;margin:0 auto;padding:89px 55px 120px;}
+
+/* MASTHEAD */
+.masthead{border-top:3px solid var(--ink);padding-top:21px;margin-bottom:89px;display:grid;grid-template-columns:1fr auto;align-items:end;}
+.masthead h1{font-family:var(--serif);font-size:72px;letter-spacing:-0.04em;line-height:1;color:var(--ink);}
+.masthead h1 span{color:var(--accent);}
+.kit-meta{text-align:right;font-family:var(--mono);font-size:11px;color:var(--ink-60);line-height:1.9;letter-spacing:0.04em;}
+
+/* SECTION LABELS */
+.sec-label{font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-60);margin-bottom:13px;border-bottom:0.5px solid var(--ink-30);padding-bottom:8px;}
+.sec{margin-bottom:89px;}
+hr.rule{border:none;border-top:0.5px solid var(--ink-10);margin:55px 0;}
+
+/* SPEC TABLE */
+.spec-table{width:100%;border-collapse:collapse;font-size:13px;}
+.spec-table thead tr{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink-30);}
+.spec-table th{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-60);text-align:left;padding:8px 13px;font-weight:500;}
+.spec-table td{padding:13px 13px;border-bottom:0.5px solid var(--ink-10);vertical-align:top;color:var(--ink);line-height:1.6;}
+.spec-table td:first-child{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;}
+.spec-table td:nth-child(2){font-weight:500;min-width:160px;}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;border:1px solid var(--ink-30);padding:1px 6px;border-radius:2px;margin:2px 2px 2px 0;color:var(--ink-60);}
+.tag.r{border-color:var(--accent);color:var(--accent);}
+.tag.g{border-color:var(--green);color:var(--green);}
+.tag.b{border-color:var(--blue);color:var(--blue);}
+.tag.a{border-color:var(--amber);color:var(--amber);}
+
+/* PHONE FRAME */
+.screens-row{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start;margin-bottom:55px;}
+.phone-unit{display:flex;flex-direction:column;align-items:center;gap:13px;flex-shrink:0;}
+.ph-cap{font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-60);text-align:center;line-height:1.6;}
+.phone{width:var(--phone-w);height:var(--phone-h);background:var(--white);border-radius:50px;border:1.5px solid var(--ink);box-shadow:0 0 0 6px #EDECEA,0 0 0 7px rgba(0,0,0,0.1),0 28px 60px rgba(0,0,0,0.12);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.di{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:var(--ink);border-radius:20px;z-index:100;}
+.sbar{height:59px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 10px;flex-shrink:0;position:relative;z-index:10;}
+.sbar-time{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-0.01em;}
+.sbody{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.hi{height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hbar{width:134px;height:5px;background:var(--ink);border-radius:3px;opacity:0.18;}
+
+/* ── ICONS for status bar ── */
+.si{display:flex;align-items:center;gap:5px;}
+
+/* DESIGN TOKENS: COLOR + SPACING */
+.swatch-row{display:flex;gap:13px;flex-wrap:wrap;margin-top:13px;}
+.swatch{display:flex;flex-direction:column;gap:5px;}
+.sw-b{width:56px;height:40px;border-radius:6px;border:0.5px solid rgba(0,0,0,0.08);}
+.sw-n{font-family:var(--mono);font-size:9px;color:var(--ink-60);}
+.sp-row{display:flex;align-items:flex-end;gap:21px;flex-wrap:wrap;margin-top:13px;}
+.sp-samp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.sp-b{background:var(--ink-10);border-left:2px solid var(--accent);height:20px;}
+.sp-l{font-family:var(--mono);font-size:9px;color:var(--ink-60);}
+
+/* APP ICON */
+.icon-showcase{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;margin-top:21px;}
+.app-icon{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.icon-frame{background:var(--white);border:1px solid var(--ink-30);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;}
+.icon-label{font-family:var(--mono);font-size:9px;color:var(--ink-60);text-align:center;line-height:1.5;}
+
+/* ICON HARMONY */
+.ih-grid{display:flex;gap:21px;flex-wrap:wrap;margin-top:13px;}
+.ih-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.ih-box{width:56px;height:56px;border:1px solid var(--ink-10);border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--white);}
+.ih-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-60);text-align:center;}
+
+/* NAV ITEMS (opening screen) */
+.nav-item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:0.5px solid var(--ink-10);cursor:pointer;}
+.nav-item:last-child{border-bottom:none;}
+.nav-icon-box{width:40px;height:40px;border:1px solid var(--ink-10);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--white);}
+.nav-item.primary .nav-icon-box{border-color:var(--accent-line);background:var(--accent-faint);}
+.nav-lbl-main{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:-0.01em;}
+.nav-lbl-sub{font-family:var(--mono);font-size:10px;color:var(--ink-60);letter-spacing:0.06em;margin-top:1px;}
+.nav-item.primary .nav-lbl-main{color:var(--accent);}
+.nav-arrow{font-family:var(--mono);font-size:14px;color:var(--ink-30);}
+
+/* LEVEL CARDS */
+.level-card{border:1px solid var(--ink-10);border-radius:12px;padding:16px;display:flex;align-items:center;gap:13px;cursor:pointer;position:relative;overflow:hidden;background:var(--white);}
+.level-card.easy{border-left:3px solid var(--green);}
+.level-card.mid{border-left:3px solid var(--amber);}
+.level-card.hard{border-left:3px solid var(--accent);}
+.lc-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.level-card.easy .lc-icon{background:var(--green-faint);}
+.level-card.mid .lc-icon{background:var(--amber-faint);}
+.level-card.hard .lc-icon{background:var(--accent-faint);}
+.lc-name{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-0.02em;margin-bottom:2px;}
+.level-card.easy .lc-name{color:var(--green);}
+.level-card.mid .lc-name{color:var(--amber);}
+.level-card.hard .lc-name{color:var(--accent);}
+.lc-desc{font-family:var(--mono);font-size:9px;letter-spacing:0.05em;color:var(--ink-60);}
+.lc-pips{display:flex;gap:4px;margin-top:5px;}
+.lc-pip{width:16px;height:3px;border-radius:2px;background:var(--ink-10);}
+.lc-pip.lit{background:currentColor;opacity:0.7;}
+.lc-num{font-family:var(--serif);font-size:48px;letter-spacing:-0.06em;line-height:1;color:var(--ink-05);position:absolute;right:13px;top:50%;transform:translateY(-50%);}
+
+/* PATH STRIPS */
+.path-strip{display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:0.5px solid var(--ink-10);cursor:pointer;position:relative;min-height:190px;}
+.path-strip:last-child{border-bottom:none;}
+.path-num{font-family:var(--serif);font-size:80px;letter-spacing:-0.08em;line-height:1;color:var(--ink-05);min-width:64px;}
+.path-name{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-0.02em;margin-bottom:3px;}
+.path-strip.easy .path-name{color:var(--green);}
+.path-strip.mid .path-name{color:var(--amber);}
+.path-strip.hard .path-name{color:var(--accent);}
+.path-meta{font-family:var(--mono);font-size:10px;letter-spacing:0.06em;color:var(--ink-60);}
+.path-badge{font-family:var(--mono);font-size:10px;border:1px solid;padding:3px 8px;border-radius:3px;letter-spacing:0.1em;}
+.path-strip.easy .path-badge{border-color:var(--green);color:var(--green);}
+.path-strip.mid .path-badge{border-color:var(--amber);color:var(--amber);}
+.path-strip.hard .path-badge{border-color:var(--accent);color:var(--accent);}
+.path-side-rule{position:absolute;left:0;top:0;width:3px;height:100%;}
+.path-strip.easy .path-side-rule{background:var(--green);}
+.path-strip.mid .path-side-rule{background:var(--amber);}
+.path-strip.hard .path-side-rule{background:var(--accent);}
+
+/* GAMEPLAY SCREEN COMPONENTS */
+.game-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:0.5px solid var(--ink-10);gap:8px;flex-shrink:0;}
+.gn-back{width:30px;height:30px;border:1px solid var(--ink-10);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;}
+.gn-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;border:1px solid;padding:2px 7px;border-radius:3px;}
+.gn-tag.easy{color:var(--green);border-color:var(--green);}
+.gn-tag.mid{color:var(--amber);border-color:var(--amber);}
+.gn-tag.hard{color:var(--accent);border-color:var(--accent);}
+.hud-score-v{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1;}
+.hud-lbl{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-30);margin-top:1px;}
+.hud-div{width:0.5px;height:26px;background:var(--ink-10);}
+.timer-ring-sm{width:34px;height:34px;position:relative;}
+.timer-ring-sm svg{transform:rotate(-90deg);width:34px;height:34px;}
+.t-bg{fill:none;stroke:var(--ink-10);stroke-width:2.5;}
+.t-fill{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:96;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:600;}
+.gn-btn{width:30px;height:30px;border:1px solid var(--ink-10);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+
+.rlz{padding:10px 16px 8px;border-bottom:0.5px solid var(--ink-10);flex-shrink:0;}
+.rlz-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-30);margin-bottom:8px;}
+.rlz-row{display:flex;gap:5px;flex-wrap:wrap;}
+.ltile{width:42px;height:48px;border:1px solid var(--ink-10);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;background:var(--white);}
+.ltile-ch{font-family:var(--serif);font-size:22px;line-height:1;color:var(--ink);}
+.ltile-v{font-family:var(--mono);font-size:8px;color:var(--ink-30);position:absolute;bottom:3px;right:4px;}
+.ltile.sel{border-color:var(--accent);background:var(--accent-faint);}
+.ltile.sel .ltile-ch{color:var(--accent);}
+.ltile.used{opacity:0.28;cursor:default;}
+
+.az{padding:10px 16px 8px;border-bottom:0.5px solid var(--ink-10);flex-shrink:0;}
+.az-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-30);margin-bottom:6px;}
+.az-slots{display:flex;gap:5px;align-items:flex-end;min-height:46px;}
+.az-slot{width:38px;height:44px;border-bottom:1.5px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;font-family:var(--serif);font-size:24px;color:var(--ink);}
+.az-slot.cur{border-bottom-color:var(--accent);animation:cblink 0.8s infinite;}
+.az-slot.emp{opacity:0.25;}
+@keyframes cblink{0%,100%{opacity:1}50%{opacity:0}}
+.az-acts{display:flex;gap:8px;margin-top:8px;}
+.az-btn{flex:1;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;font-weight:500;cursor:pointer;border:1px solid var(--ink-10);color:var(--ink-60);gap:4px;background:var(--white);}
+.az-btn.sub{border-color:var(--accent-line);color:var(--accent);background:var(--accent-faint);}
+
+.stats-rib{display:flex;flex-shrink:0;}
+.stat-c{flex:1;padding:7px 10px;border-right:0.5px solid var(--ink-10);text-align:center;}
+.stat-c:last-child{border-right:none;}
+.stat-v{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);line-height:1;}
+.stat-l{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-30);margin-top:2px;}
+
+.hint-bar{display:flex;align-items:center;gap:13px;padding:7px 16px;border-bottom:0.5px solid var(--ink-10);flex-shrink:0;}
+.hint-lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-30);white-space:nowrap;}
+.hint-pips{display:flex;gap:5px;}
+.hpip{width:26px;height:26px;border:1px solid var(--ink-10);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;}
+.hpip.used{opacity:0.22;cursor:default;}
+.hpip.letter{border-color:var(--blue);background:var(--blue-faint);color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:600;}
+
+.dict-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.dict-hdr{display:flex;align-items:center;gap:13px;padding:7px 16px;border-bottom:0.5px solid var(--ink-10);flex-shrink:0;}
+.dict-title{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-60);flex:1;}
+.dict-count{font-family:var(--mono);font-size:11px;color:var(--accent);}
+.dict-list{flex:1;overflow-y:auto;}
+.dict-entry{display:flex;align-items:baseline;gap:10px;padding:8px 16px;border-bottom:0.5px solid var(--ink-05);}
+.dict-word{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--ink);min-width:75px;}
+.dict-pts{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:32px;text-align:right;}
+.dict-def{font-family:var(--sans);font-size:11px;color:var(--ink-60);flex:1;line-height:1.4;}
+.dict-entry.new{background:var(--accent-faint);}
+.dict-entry.new .dict-word{color:var(--accent);}
+
+/* DRAWER */
+.drawer-wrap{position:absolute;bottom:0;left:0;right:0;background:var(--white);border-radius:20px 20px 0 0;box-shadow:0 -4px 40px rgba(0,0,0,0.10);border-top:0.5px solid var(--ink-10);}
+.drawer-pill-row{display:flex;justify-content:center;padding:8px;}
+.d-pill{width:36px;height:4px;background:var(--ink-10);border-radius:2px;}
+.drawer-hdr{padding:5px 21px 10px;border-bottom:0.5px solid var(--ink-10);font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-60);}
+.drawer-opt{display:flex;align-items:center;gap:13px;padding:12px 21px;border-bottom:0.5px solid var(--ink-05);cursor:pointer;}
+.drawer-opt:last-child{border-bottom:none;}
+.d-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid;flex-shrink:0;}
+.drawer-opt.easy .d-dot{border-color:var(--green);}
+.drawer-opt.mid  .d-dot{border-color:var(--amber);}
+.drawer-opt.hard .d-dot{border-color:var(--accent);}
+.drawer-opt.curr .d-dot{background:var(--accent);border-color:var(--accent);}
+.d-name{font-family:var(--sans);font-size:15px;font-weight:500;flex:1;color:var(--ink);}
+.drawer-opt.curr .d-name{color:var(--accent);}
+.d-tag{font-family:var(--mono);font-size:10px;color:var(--ink-30);}
+.drawer-opt.curr .d-tag{color:var(--accent);opacity:0.7;}
+
+/* MISC */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;}
+.fn{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;color:var(--ink-30);margin-top:8px;}
+.rule-accent{width:100%;height:0.5px;background:var(--ink-10);position:relative;}
+.rule-accent::before{content:'';position:absolute;left:0;top:0;width:38.2%;height:100%;background:var(--accent);}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ MASTHEAD ═══ -->
+<header class="masthead">
+  <div>
+    <h1>LEX<span>O</span></h1>
+    <div style="font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--ink-60);margin-top:8px">WORD GAME · iPHONE UI KIT · SWISS DESIGN SYSTEM</div>
+  </div>
+  <div class="kit-meta">Version 1.0<br>iPhone 14 · 390 × 844 pt<br>Golden Ratio φ = 1.618<br>IBM Plex Sans + DM Serif Display</div>
+</header>
+
+<!-- ═══ SPEC TABLE ═══ -->
+<section class="sec">
+  <div class="sec-label">Component Specification Table</div>
+  <table class="spec-table">
+    <thead><tr>
+      <th>Ref</th><th>Component / Screen</th><th>Size / Dimensions</th><th>Purpose &amp; Notes</th><th>Tags</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>01</td><td>App Icon</td>
+        <td>1024×1024 master<br><span style="font-size:11px;color:var(--ink-60)">60 · 80 · 120 · 180 pt exports</span></td>
+        <td>"L" serif letterform positioned at golden-ratio intersection (38.2%/61.8% grid). Single accent circle at φ node. Outline strokes only — zero solid fills. Radius = 22.4% of side per Apple HIG.</td>
+        <td><span class="tag r">icon</span><span class="tag">1024px</span><span class="tag">vector</span></td>
+      </tr>
+      <tr>
+        <td>02</td><td>Opening / Home Screen</td>
+        <td>390 × 844 pt<br><span style="font-size:11px;color:var(--ink-60)">Safe top 59pt · bottom 34pt</span></td>
+        <td>Brand name DM Serif 52pt. Hairline rule spans 38.2% accent / 61.8% ink. Four nav items: Play (primary CTA), Training, Leaderboard, Settings. Bottom version footnote.</td>
+        <td><span class="tag r">primary</span><span class="tag">screen</span></td>
+      </tr>
+      <tr>
+        <td>03</td><td>Icon Harmony Set</td>
+        <td>56×56 pt icon box<br><span style="font-size:11px;color:var(--ink-60)">24×24 pt glyph · 1.5pt stroke</span></td>
+        <td>12 icons sharing uniform visual weight: 1.5pt stroke, round linecap, same optical footprint. Accent color (#D94F3D) used on functional icons only (Hint, Timer hand). No fills.</td>
+        <td><span class="tag">icons</span><span class="tag">24px</span><span class="tag b">stroke</span></td>
+      </tr>
+      <tr>
+        <td>04</td><td>Game Start — Level Select</td>
+        <td>390 × 844 pt<br><span style="font-size:11px;color:var(--ink-60)">Cards: full width · ~90pt tall each</span></td>
+        <td>3 level cards in a column. Left 3pt border = level color (green/amber/red). Background numeral at ink/5% opacity. Difficulty pips (3-dot row). Gift reward callout at bottom.</td>
+        <td><span class="tag g">easy</span><span class="tag a">mid</span><span class="tag r">hard</span></td>
+      </tr>
+      <tr>
+        <td>05</td><td>Path Selection Screen</td>
+        <td>390 × 844 pt<br><span style="font-size:11px;color:var(--ink-60)">3 equal strips · ~190pt each</span></td>
+        <td>Screen divided into 3 full-bleed horizontal strips — one per path. Back button always visible in top nav. Left-edge 3pt colored rule = selected state indicator. Swiss Helvetica tradition: division by rule.</td>
+        <td><span class="tag r">nav</span><span class="tag">3 paths</span></td>
+      </tr>
+      <tr>
+        <td>06</td><td>Path Return Drawer</td>
+        <td>Full width · 220pt tall<br><span style="font-size:11px;color:var(--ink-60)">Bottom sheet · slides up from game screen</span></td>
+        <td>Available at any time during gameplay via ← back or path icon. Drag pill at top. Lists all 3 paths; current path has filled dot + "PLAYING NOW" label. Cancel dismiss keeps current path.</td>
+        <td><span class="tag r">persistent</span><span class="tag">overlay</span></td>
+      </tr>
+      <tr>
+        <td>07</td><td>Game Play Screen (Universal)</td>
+        <td>390 × 844 pt<br><span style="font-size:11px;color:var(--ink-60)">Nav 52pt · Letters 80pt · Answer 68pt · Stats 44pt · Hints 40pt · Dict flex</span></td>
+        <td>Same layout for all 3 paths — only timer seconds and level tag differ. Zones stacked: Nav strip → Random letters (press+drag) → Answer builder → Action row → Stats ribbon → Hints → Dictionary list.</td>
+        <td><span class="tag r">gameplay</span><span class="tag">tiles</span><span class="tag">timer</span></td>
+      </tr>
+      <tr>
+        <td>08</td><td>Letter Tile</td>
+        <td>42×48 pt<br><span style="font-size:11px;color:var(--ink-60)">DM Serif 22pt · point value Mono 8pt</span></td>
+        <td>Three states: Default (ink/10 border), Selected (accent border + 7% tint), Used (28% opacity). Letter in DM Serif Display. Point value mono bottom-right. 8pt radius. Pressable + draggable gesture.</td>
+        <td><span class="tag">tile</span><span class="tag b">drag</span><span class="tag">interactive</span></td>
+      </tr>
+      <tr>
+        <td>—</td><td>Typography Scale</td>
+        <td>DM Serif + IBM Plex Sans + IBM Plex Mono</td>
+        <td>Serif: brand + tile letters + big numbers. Sans (300–600): nav labels, body. Mono: all data (timer, score, labels, captions). Scale (pt): 8 · 9 · 10 · 11 · 13 · 15 · 17 · 22 · 36 · 52 · 72.</td>
+        <td><span class="tag b">system</span><span class="tag">type</span></td>
+      </tr>
+      <tr>
+        <td>—</td><td>Color System</td>
+        <td>White + Ink + 4 semantic tones</td>
+        <td>Background always #FFFFFF. Ink #1A1A1A at 100/60/30/10/5% opacities for hierarchy. Accent vermillion #D94F3D: borders + tint only, NEVER solid fill. Green easy, Amber mid, Red hard, Blue hints.</td>
+        <td><span class="tag r">no fills</span><span class="tag">color</span></td>
+      </tr>
+      <tr>
+        <td>—</td><td>Spacing / Golden Grid</td>
+        <td>Fibonacci: 5 · 8 · 13 · 21 · 34 · 55 · 89 pt</td>
+        <td>All margins, paddings and component heights follow Fibonacci sequence (approximates φ). Page margin: 55pt. Component padding: 34pt. Inner padding: 21pt. Touch targets min 44×44pt (Apple HIG).</td>
+        <td><span class="tag g">φ golden</span><span class="tag">HIG</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="rule">
+
+<!-- ═══ DESIGN TOKENS ═══ -->
+<section class="sec">
+  <div class="sec-label">01 · Design Tokens — Color &amp; Spacing</div>
+  <div class="g2">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--ink-60);margin-bottom:4px">COLOR — LINES &amp; TINTS ONLY · NO SOLID FILLS</div>
+      <div class="swatch-row">
+        <div class="swatch"><div class="sw-b" style="background:var(--white);border:1px solid var(--ink-10)"></div><div class="sw-n">White<br>#FFFFFF</div></div>
+        <div class="swatch"><div class="sw-b" style="background:var(--ink)"></div><div class="sw-n">Ink<br>#1A1A1A</div></div>
+        <div class="swatch"><div class="sw-b" style="background:var(--ink-10);border:1px solid var(--ink-10)"></div><div class="sw-n">Ink/10<br>border</div></div>
+        <div class="swatch"><div class="sw-b" style="background:var(--accent)"></div><div class="sw-n">Accent<br>#D94F3D</div></div>
+        <div class="swatch"><div class="sw-b" style="background:var(--green)"></div><div class="sw-n">Green<br>#2D7A4F</div></div>
+        <div class="swatch"><div class="sw-b" style="background:var(--amber)"></div><div class="sw-n">Amber<br>#B8850A</div></div>
+        <div class="swatch"><div class="sw-b" style="background:var(--blue)"></div><div class="sw-n">Blue<br>#2B5CE6</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--ink-60);margin-bottom:4px">SPACING — FIBONACCI · φ = 1.618</div>
+      <div class="sp-row">
+        <div class="sp-samp"><div class="sp-b" style="width:5px"></div><div class="sp-l">5</div></div>
+        <div class="sp-samp"><div class="sp-b" style="width:8px"></div><div class="sp-l">8</div></div>
+        <div class="sp-samp"><div class="sp-b" style="width:13px"></div><div class="sp-l">13</div></div>
+        <div class="sp-samp"><div class="sp-b" style="width:21px"></div><div class="sp-l">21</div></div>
+        <div class="sp-samp"><div class="sp-b" style="width:34px"></div><div class="sp-l">34</div></div>
+        <div class="sp-samp"><div class="sp-b" style="width:55px"></div><div class="sp-l">55</div></div>
+        <div class="sp-samp"><div class="sp-b" style="width:89px"></div><div class="sp-l">89</div></div>
+      </div>
+      <div style="margin-top:21px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--ink-60);margin-bottom:8px">TYPOGRAPHY SCALE</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:baseline;gap:16px"><span style="font-family:var(--mono);font-size:9px;color:var(--ink-30);min-width:110px">DM Serif · 52pt</span><span style="font-family:var(--serif);font-size:44px;letter-spacing:-0.04em">LEXO</span></div>
+        <div style="display:flex;align-items:baseline;gap:16px"><span style="font-family:var(--mono);font-size:9px;color:var(--ink-30);min-width:110px">Plex Sans 600 · 17pt</span><span style="font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-0.02em">Easy Play</span></div>
+        <div style="display:flex;align-items:baseline;gap:16px"><span style="font-family:var(--mono);font-size:9px;color:var(--ink-30);min-width:110px">Plex Mono · 13pt data</span><span style="font-family:var(--mono);font-size:13px;font-weight:600">00:42 · 1,240 PTS</span></div>
+        <div style="display:flex;align-items:baseline;gap:16px"><span style="font-family:var(--mono);font-size:9px;color:var(--ink-30);min-width:110px">Plex Mono · 9pt label</span><span style="font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-60)">ROUND 3 · HARD WORK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══ APP ICON ═══ -->
+<section class="sec">
+  <div class="sec-label">02 · App Icon — Swiss Grid · Golden Ratio Node · All Export Sizes</div>
+  <div class="icon-showcase">
+    <!-- 180px -->
+    <div class="app-icon">
+      <div class="icon-frame" style="width:180px;height:180px;border-radius:40px">
+        <!-- golden ratio grid lines -->
+        <svg width="180" height="180" viewBox="0 0 180 180" fill="none" style="position:absolute">
+          <line x1="0" y1="68.8" x2="180" y2="68.8" stroke="#1A1A1A" stroke-width="0.5" opacity="0.08"/>
+          <line x1="0" y1="111.2" x2="180" y2="111.2" stroke="#1A1A1A" stroke-width="0.5" opacity="0.04"/>
+          <line x1="68.8" y1="0" x2="68.8" y2="180" stroke="#1A1A1A" stroke-width="0.5" opacity="0.08"/>
+          <line x1="111.2" y1="0" x2="111.2" y2="180" stroke="#1A1A1A" stroke-width="0.5" opacity="0.04"/>
+          <!-- L form -->
+          <line x1="52" y1="36" x2="52" y2="148" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+          <line x1="52" y1="148" x2="132" y2="148" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round"/>
+          <!-- accent node at φ intersection ~(111, 69) -->
+          <circle cx="111" cy="69" r="12" fill="none" stroke="#D94F3D" stroke-width="2.5"/>
+          <circle cx="111" cy="69" r="5" fill="#D94F3D"/>
+        </svg>
+      </div>
+      <div class="icon-label">180×180 pt<br>iPhone Home @3x</div>
+    </div>
+    <!-- 120px -->
+    <div class="app-icon">
+      <div class="icon-frame" style="width:120px;height:120px;border-radius:27px">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" style="position:absolute">
+          <line x1="35" y1="24" x2="35" y2="98" stroke="#1A1A1A" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="35" y1="98" x2="88" y2="98" stroke="#1A1A1A" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="74" cy="46" r="8" fill="none" stroke="#D94F3D" stroke-width="2"/>
+          <circle cx="74" cy="46" r="3.5" fill="#D94F3D"/>
+        </svg>
+      </div>
+      <div class="icon-label">120×120 pt<br>iPhone Home @2x</div>
+    </div>
+    <!-- 80px -->
+    <div class="app-icon">
+      <div class="icon-frame" style="width:80px;height:80px;border-radius:18px">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="position:absolute">
+          <line x1="23" y1="15" x2="23" y2="65" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          <line x1="23" y1="65" x2="59" y2="65" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="49" cy="30" r="5.5" fill="none" stroke="#D94F3D" stroke-width="1.8"/>
+          <circle cx="49" cy="30" r="2.5" fill="#D94F3D"/>
+        </svg>
+      </div>
+      <div class="icon-label">80×80 pt<br>Spotlight</div>
+    </div>
+    <!-- 60px -->
+    <div class="app-icon">
+      <div class="icon-frame" style="width:60px;height:60px;border-radius:13px">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="position:absolute">
+          <line x1="17" y1="11" x2="17" y2="49" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+          <line x1="17" y1="49" x2="44" y2="49" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="37" cy="23" r="4" fill="none" stroke="#D94F3D" stroke-width="1.5"/>
+          <circle cx="37" cy="23" r="1.8" fill="#D94F3D"/>
+        </svg>
+      </div>
+      <div class="icon-label">60×60 pt<br>Settings Row</div>
+    </div>
+    <!-- 40px -->
+    <div class="app-icon">
+      <div class="icon-frame" style="width:40px;height:40px;border-radius:9px">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="position:absolute">
+          <line x1="11" y1="7" x2="11" y2="33" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="11" y1="33" x2="30" y2="33" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="24" cy="15" r="2.8" fill="none" stroke="#D94F3D" stroke-width="1.3"/>
+          <circle cx="24" cy="15" r="1.3" fill="#D94F3D"/>
+        </svg>
+      </div>
+      <div class="icon-label">40×40 pt<br>Notification</div>
+    </div>
+    <!-- 1024 master spec block -->
+    <div class="app-icon" style="margin-left:21px">
+      <div style="width:160px;border:0.5px solid var(--ink-10);border-radius:8px;padding:16px">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:var(--ink-30);margin-bottom:8px">MASTER SPEC</div>
+        <div style="font-family:var(--sans);font-size:12px;color:var(--ink);line-height:1.9">
+          Size: <span style="font-family:var(--mono)">1024×1024</span><br>
+          Grid: <span style="font-family:var(--mono)">φ 38.2%</span><br>
+          Stroke: <span style="font-family:var(--mono)">8pt / 1%</span><br>
+          Dot at: <span style="font-family:var(--mono)">(61.8, 38.2)</span><br>
+          Fills: <span style="color:var(--accent);font-family:var(--mono)">NONE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="fn">Icon grid lines at φ = 38.2 / 61.8% intersections · Accent circle marks the primary focal φ-node · All strokes only, no background fill</p>
+</section>
+
+<hr class="rule">
+
+<!-- ═══ ICON HARMONY ═══ -->
+<section class="sec">
+  <div class="sec-label">03 · Icon Harmony — 12 Menu &amp; UI Icons · 56×56 pt box · 24pt glyph · 1.5pt stroke · Round linecap</div>
+  <div class="ih-grid">
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><polygon points="8,4 20,12 8,20" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="ih-lbl">Play</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/></svg></div><div class="ih-lbl">Training</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><line x1="3" y1="6" x2="21" y2="6" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="12" x2="21" y2="12" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="18" x2="21" y2="18" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ih-lbl">Menu</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#1A1A1A" stroke-width="1.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M19.07 4.93l-1.77 1.77M6.7 17.3l-1.77 1.77" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ih-lbl">Settings</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#1A1A1A" stroke-width="1.5"/><line x1="8" y1="8" x2="16" y2="8" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="16" x2="12" y2="16" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ih-lbl">Dictionary</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1A1A1A" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="12" stroke="#D94F3D" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="#D94F3D"/></svg></div><div class="ih-lbl">Hint</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1A1A1A" stroke-width="1.5"/><line x1="12" y1="7" x2="12" y2="12" stroke="#D94F3D" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="12" x2="15.5" y2="14.5" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ih-lbl">Timer</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1A1A1A" stroke-width="1.5"/><polyline points="7.5,12 10.5,15 16.5,8.5" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ih-lbl">Score</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><line x1="19" y1="12" x2="5" y2="12" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><polyline points="10,7 5,12 10,17" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ih-lbl">Back</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><polyline points="17,3 21,7 17,11" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="8" x2="12" y2="16" stroke="#D94F3D" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 2"/></svg></div><div class="ih-lbl">Path</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><polygon points="12,3 14.5,9 21,10 16.5,14.5 17.5,21 12,18 6.5,21 7.5,14.5 3,10 9.5,9" stroke="#D94F3D" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="ih-lbl">Reward</div></div>
+    <div class="ih-item"><div class="ih-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="9" width="20" height="13" rx="2" stroke="#1A1A1A" stroke-width="1.5"/><path d="M12 9V7a4 4 0 00-4-4" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><path d="M12 9V7a4 4 0 014-4" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="13" x2="12" y2="17" stroke="#D94F3D" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="ih-lbl">Gift</div></div>
+  </div>
+  <p class="fn">All icons: 1.5pt uniform stroke · round linecap · same 24×24pt grid · accent accent used only where functionally meaningful</p>
+</section>
+
+<hr class="rule">
+
+<!-- ═══ SCREENS ═══ -->
+<section class="sec">
+  <div class="sec-label">04–08 · All iPhone Screens at 1× · 390 × 844 pt</div>
+
+  <div class="screens-row">
+
+    <!-- ── SCREEN 02: Opening / Home ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">02 · Opening Screen</div>
+      <div class="phone">
+        <div class="di"></div>
+        <div class="sbar">
+          <span class="sbar-time">9:41</span>
+          <div class="si"><svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="3" width="3" height="9" rx="0.5" fill="#1A1A1A"/><rect x="4.5" y="2" width="3" height="10" rx="0.5" fill="#1A1A1A"/><rect x="9" y="0" width="3" height="12" rx="0.5" fill="#1A1A1A"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#1A1A1A" stroke-opacity="0.35"/><rect x="2" y="2" width="17" height="8" rx="1.5" fill="#1A1A1A"/></svg></div>
+        </div>
+        <div class="sbody" style="padding:0 34px">
+          <!-- Brand -->
+          <div style="margin-top:21px;padding-bottom:21px;border-bottom:0.5px solid var(--ink-10)">
+            <div style="width:100%;height:1px;background:var(--ink);margin-bottom:21px"></div>
+            <div style="font-family:var(--serif);font-size:52px;letter-spacing:-0.04em;line-height:0.95;color:var(--ink)">LEXO<sup style="font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;vertical-align:top;margin-top:12px;display:inline-block">®</sup></div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.22em;color:var(--ink-60);text-transform:uppercase;margin-top:5px">WORD · TIME · WIN</div>
+            <div class="rule-accent" style="margin-top:13px"></div>
+          </div>
+          <!-- Nav -->
+          <div style="flex:1;padding-top:8px">
+            <div class="nav-item primary">
+              <div class="nav-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polygon points="8,4 20,12 8,20" stroke="#D94F3D" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+              <div style="flex:1"><div class="nav-lbl-main">Play</div><div class="nav-lbl-sub">Start a new game</div></div>
+              <div class="nav-arrow">→</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="#1A1A1A" stroke-width="1.5"/></svg></div>
+              <div style="flex:1"><div class="nav-lbl-main">Training</div><div class="nav-lbl-sub">Practice · no timer</div></div>
+              <div class="nav-arrow">→</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="3" y1="6" x2="21" y2="6" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="12" x2="21" y2="12" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/><line x1="3" y1="18" x2="21" y2="18" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <div style="flex:1"><div class="nav-lbl-main">Leaderboard</div><div class="nav-lbl-sub">Top scores</div></div>
+              <div class="nav-arrow">→</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#1A1A1A" stroke-width="1.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M19.07 4.93l-1.77 1.77M6.7 17.3l-1.77 1.77" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <div style="flex:1"><div class="nav-lbl-main">Settings</div><div class="nav-lbl-sub">Sound · account</div></div>
+              <div class="nav-arrow">→</div>
+            </div>
+          </div>
+          <div style="margin-top:auto;padding-bottom:8px">
+            <div style="width:100%;height:0.5px;background:var(--ink-10);margin-bottom:8px"></div>
+            <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.14em;color:var(--ink-30);display:flex;justify-content:space-between"><span>LEXO v1.0</span><span>© 2025</span></div>
+          </div>
+        </div>
+        <div class="hi"><div class="hbar"></div></div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN 04: Level Select ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">04 · Game Start — 3 Levels</div>
+      <div class="phone">
+        <div class="di"></div>
+        <div class="sbar"><span class="sbar-time">9:41</span><div class="si"></div></div>
+        <div class="sbody" style="padding:0 34px">
+          <div style="display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:0.5px solid var(--ink-10)">
+            <div style="width:30px;height:30px;border:1px solid var(--ink-10);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px">←</div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;color:var(--ink-60);text-transform:uppercase">Choose Level</div>
+          </div>
+          <div style="padding-top:21px">
+            <div style="font-family:var(--serif);font-size:40px;letter-spacing:-0.04em;line-height:1;color:var(--ink);margin-bottom:5px">Select<br>your path.</div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--ink-60);margin-bottom:13px">THREE DIFFICULTY LEVELS</div>
+            <div style="width:38.2%;height:0.5px;background:var(--accent);margin-bottom:21px"></div>
+            <!-- Cards -->
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="level-card easy">
+                <div class="lc-icon">☀</div>
+                <div style="flex:1"><div class="lc-name">Easy Play</div><div class="lc-desc">60 SEC · 4–5 LETTER WORDS</div><div class="lc-pips" style="color:var(--green)"><div class="lc-pip lit"></div><div class="lc-pip"></div><div class="lc-pip"></div></div></div>
+                <div class="lc-num">1</div>
+              </div>
+              <div class="level-card mid">
+                <div class="lc-icon">⚡</div>
+                <div style="flex:1"><div class="lc-name">Little More Work</div><div class="lc-desc">45 SEC · 5–7 LETTER WORDS</div><div class="lc-pips" style="color:var(--amber)"><div class="lc-pip lit"></div><div class="lc-pip lit"></div><div class="lc-pip"></div></div></div>
+                <div class="lc-num">2</div>
+              </div>
+              <div class="level-card hard">
+                <div class="lc-icon">🔥</div>
+                <div style="flex:1"><div class="lc-name">Hard Work</div><div class="lc-desc">30 SEC · 7–10 LETTER WORDS</div><div class="lc-pips" style="color:var(--accent)"><div class="lc-pip lit"></div><div class="lc-pip lit"></div><div class="lc-pip lit"></div></div></div>
+                <div class="lc-num">3</div>
+              </div>
+            </div>
+            <!-- Gift callout -->
+            <div style="margin-top:21px;padding:13px;border:0.5px solid var(--ink-10);border-radius:8px;display:flex;align-items:center;gap:10px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polygon points="12,3 14.5,9 21,10 16.5,14.5 17.5,21 12,18 6.5,21 7.5,14.5 3,10 9.5,9" stroke="#D94F3D" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <div><div style="font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink)">Win virtual gifts</div><div style="font-family:var(--mono);font-size:9px;color:var(--ink-60);letter-spacing:0.06em">Score high · unlock rewards</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="hi"><div class="hbar"></div></div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN 05: Path Selection ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">05 · Path Selection Screen</div>
+      <div class="phone">
+        <div class="di"></div>
+        <div class="sbar"><span class="sbar-time">9:41</span><div class="si"></div></div>
+        <div class="sbody">
+          <div style="display:flex;align-items:center;gap:13px;padding:10px 21px;border-bottom:0.5px solid var(--ink-10)">
+            <div style="width:30px;height:30px;border:1px solid var(--ink-10);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px">←</div>
+            <div style="font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-0.02em">Choose Path</div>
+          </div>
+          <div style="flex:1;display:grid;grid-template-rows:1fr 1fr 1fr">
+            <div class="path-strip easy">
+              <div class="path-side-rule"></div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div class="path-num">1</div>
+                <div><div class="path-name">Easy Play</div><div class="path-meta">60 SEC · SHORT WORDS</div><div class="path-meta" style="margin-top:4px">Target: 500 pts → reward</div></div>
+              </div>
+              <div class="path-badge">EASY</div>
+            </div>
+            <div class="path-strip mid">
+              <div class="path-side-rule"></div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div class="path-num">2</div>
+                <div><div class="path-name">Little More Work</div><div class="path-meta">45 SEC · MED WORDS</div><div class="path-meta" style="margin-top:4px">Target: 1,000 pts → reward</div></div>
+              </div>
+              <div class="path-badge">MID</div>
+            </div>
+            <div class="path-strip hard">
+              <div class="path-side-rule"></div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div class="path-num">3</div>
+                <div><div class="path-name">Hard Work</div><div class="path-meta">30 SEC · LONG WORDS</div><div class="path-meta" style="margin-top:4px">Target: 2,000 pts → reward</div></div>
+              </div>
+              <div class="path-badge">HARD</div>
+            </div>
+          </div>
+        </div>
+        <div class="hi"><div class="hbar"></div></div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN 06: Path Return Drawer ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">06 · Path Return Drawer<br><span style="font-size:9px;color:var(--ink-30)">(available any time during play)</span></div>
+      <div class="phone">
+        <div class="di"></div>
+        <div class="sbar"><span class="sbar-time">9:41</span><div class="si"></div></div>
+        <div class="sbody" style="position:relative">
+          <!-- blurred game behind -->
+          <div style="padding:13px 16px;opacity:0.2">
+            <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--ink-60);margin-bottom:8px">RANDOM LETTERS</div>
+            <div style="display:flex;gap:5px">
+              <div class="ltile"><div class="ltile-ch">S</div></div>
+              <div class="ltile"><div class="ltile-ch">T</div></div>
+              <div class="ltile"><div class="ltile-ch">R</div></div>
+              <div class="ltile sel"><div class="ltile-ch">A</div></div>
+              <div class="ltile"><div class="ltile-ch">N</div></div>
+              <div class="ltile"><div class="ltile-ch">G</div></div>
+            </div>
+            <div style="margin-top:13px;font-family:var(--mono);font-size:9px;color:var(--ink-30)">SCORE 840 · ROUND 4 · HARD WORK</div>
+          </div>
+          <!-- drawer -->
+          <div class="drawer-wrap">
+            <div class="drawer-pill-row"><div class="d-pill"></div></div>
+            <div class="drawer-hdr">CHANGE PATH</div>
+            <div class="drawer-opt easy">
+              <div class="d-dot"></div>
+              <div class="d-name">Easy Play</div>
+              <div class="d-tag">60 SEC</div>
+            </div>
+            <div class="drawer-opt mid">
+              <div class="d-dot"></div>
+              <div class="d-name">Little More Work</div>
+              <div class="d-tag">45 SEC</div>
+            </div>
+            <div class="drawer-opt hard curr">
+              <div class="d-dot"></div>
+              <div class="d-name">Hard Work</div>
+              <div class="d-tag">PLAYING NOW</div>
+            </div>
+            <div style="padding:10px 21px 16px">
+              <div style="height:38px;border:0.5px solid var(--ink-10);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--ink-60)">CANCEL — KEEP CURRENT</div>
+            </div>
+          </div>
+        </div>
+        <div class="hi"><div class="hbar"></div></div>
+      </div>
+    </div>
+
+  </div><!-- end row 1 -->
+
+  <!-- ── SCREENS ROW 2: Two gameplay screens ── -->
+  <div class="screens-row">
+
+    <!-- ── SCREEN 07: Gameplay Easy ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">07 · Game Play · Easy Path · 60 sec</div>
+      <div class="phone" style="height:auto;min-height:var(--phone-h)">
+        <div class="di"></div>
+        <div class="sbar"><span class="sbar-time">9:41</span><div class="si"></div></div>
+        <div class="sbody">
+          <!-- Nav -->
+          <div class="game-nav">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="gn-back">←</div>
+              <div class="gn-tag easy">EASY PLAY</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="text-align:center"><div class="hud-score-v">640</div><div class="hud-lbl">Score</div></div>
+              <div class="hud-div"></div>
+              <div style="text-align:center">
+                <div class="timer-ring-sm">
+                  <svg viewBox="0 0 34 34"><circle class="t-bg" cx="17" cy="17" r="14.5"/><circle class="t-fill" cx="17" cy="17" r="14.5" style="stroke:var(--green);stroke-dashoffset:20"/></svg>
+                  <div class="timer-num">48</div>
+                </div>
+                <div class="hud-lbl">SEC</div>
+              </div>
+              <div class="hud-div"></div>
+              <div style="text-align:center"><div class="hud-score-v">R3</div><div class="hud-lbl">Round</div></div>
+            </div>
+            <div style="display:flex;gap:5px">
+              <div class="gn-btn">⏸</div>
+              <div class="gn-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1A1A1A" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="12" stroke="#D94F3D" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="#D94F3D"/></svg></div>
+            </div>
+          </div>
+          <!-- Random letters -->
+          <div class="rlz">
+            <div class="rlz-lbl">Press &amp; arrange letters</div>
+            <div class="rlz-row">
+              <div class="ltile sel"><div class="ltile-ch">W</div><div class="ltile-v">4</div></div>
+              <div class="ltile used"><div class="ltile-ch">O</div><div class="ltile-v">1</div></div>
+              <div class="ltile"><div class="ltile-ch">R</div><div class="ltile-v">1</div></div>
+              <div class="ltile"><div class="ltile-ch">D</div><div class="ltile-v">2</div></div>
+              <div class="ltile"><div class="ltile-ch">S</div><div class="ltile-v">1</div></div>
+              <div class="ltile"><div class="ltile-ch">E</div><div class="ltile-v">1</div></div>
+            </div>
+          </div>
+          <!-- Answer -->
+          <div class="az">
+            <div class="az-lbl">Your word</div>
+            <div class="az-slots">
+              <div class="az-slot">W</div>
+              <div class="az-slot cur"></div>
+              <div class="az-slot emp">_</div>
+              <div class="az-slot emp">_</div>
+            </div>
+            <div class="az-acts">
+              <div class="az-btn">⌫ Clear</div>
+              <div class="az-btn">⟳ Shuffle</div>
+              <div class="az-btn sub">↵ Submit</div>
+            </div>
+          </div>
+          <!-- Stats -->
+          <div class="stats-rib">
+            <div class="stat-c"><div class="stat-v" style="color:var(--green)">7</div><div class="stat-l">Found</div></div>
+            <div class="stat-c"><div class="stat-v">3×</div><div class="stat-l">Combo</div></div>
+            <div class="stat-c"><div class="stat-v" style="color:var(--accent)">+80</div><div class="stat-l">Last</div></div>
+            <div class="stat-c"><div class="stat-v">5</div><div class="stat-l">Left</div></div>
+          </div>
+          <!-- Hints -->
+          <div class="hint-bar">
+            <div class="hint-lbl">Hints</div>
+            <div class="hint-pips">
+              <div class="hpip letter">W</div>
+              <div class="hpip">💡</div>
+              <div class="hpip used">💡</div>
+            </div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--ink-30);letter-spacing:0.1em;margin-left:auto">2 LEFT</div>
+          </div>
+          <!-- Dictionary -->
+          <div class="dict-panel">
+            <div class="dict-hdr">
+              <div class="dict-title">Words Found</div>
+              <div class="dict-count">7 words</div>
+            </div>
+            <div class="dict-list">
+              <div class="dict-entry new"><div class="dict-word">WORDS</div><div class="dict-pts">+80</div><div class="dict-def">Units of language</div></div>
+              <div class="dict-entry"><div class="dict-word">SWORDS</div><div class="dict-pts">+140</div><div class="dict-def">Long bladed weapons</div></div>
+              <div class="dict-entry"><div class="dict-word">DOSE</div><div class="dict-pts">+50</div><div class="dict-def">Measured quantity</div></div>
+              <div class="dict-entry"><div class="dict-word">ODES</div><div class="dict-pts">+45</div><div class="dict-def">Lyric poems of praise</div></div>
+              <div class="dict-entry"><div class="dict-word">RODS</div><div class="dict-pts">+40</div><div class="dict-def">Thin straight sticks</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="hi"><div class="hbar"></div></div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN 08: Gameplay Hard ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">08 · Game Play · Hard Work · 30 sec</div>
+      <div class="phone" style="height:auto;min-height:var(--phone-h)">
+        <div class="di"></div>
+        <div class="sbar"><span class="sbar-time">9:41</span><div class="si"></div></div>
+        <div class="sbody">
+          <div class="game-nav">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="gn-back">←</div>
+              <div class="gn-tag hard">HARD WORK</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="text-align:center"><div class="hud-score-v">1,840</div><div class="hud-lbl">Score</div></div>
+              <div class="hud-div"></div>
+              <div style="text-align:center">
+                <div class="timer-ring-sm">
+                  <svg viewBox="0 0 34 34"><circle class="t-bg" cx="17" cy="17" r="14.5"/><circle class="t-fill" cx="17" cy="17" r="14.5" style="stroke:var(--accent);stroke-dashoffset:82"/></svg>
+                  <div class="timer-num" style="color:var(--accent)">09</div>
+                </div>
+                <div class="hud-lbl">SEC</div>
+              </div>
+              <div class="hud-div"></div>
+              <div style="text-align:center"><div class="hud-score-v">R7</div><div class="hud-lbl">Round</div></div>
+            </div>
+            <div style="display:flex;gap:5px">
+              <div class="gn-btn">⏸</div>
+              <div class="gn-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1A1A1A" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="12" stroke="#D94F3D" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="#D94F3D"/></svg></div>
+            </div>
+          </div>
+          <div class="rlz">
+            <div class="rlz-lbl">Press &amp; arrange — 30 second rounds</div>
+            <div class="rlz-row">
+              <div class="ltile used"><div class="ltile-ch">A</div><div class="ltile-v">1</div></div>
+              <div class="ltile sel"><div class="ltile-ch">L</div><div class="ltile-v">1</div></div>
+              <div class="ltile sel"><div class="ltile-ch">P</div><div class="ltile-v">3</div></div>
+              <div class="ltile"><div class="ltile-ch">H</div><div class="ltile-v">4</div></div>
+              <div class="ltile sel"><div class="ltile-ch">A</div><div class="ltile-v">1</div></div>
+              <div class="ltile"><div class="ltile-ch">B</div><div class="ltile-v">3</div></div>
+              <div class="ltile"><div class="ltile-ch">E</div><div class="ltile-v">1</div></div>
+              <div class="ltile"><div class="ltile-ch">T</div><div class="ltile-v">1</div></div>
+            </div>
+          </div>
+          <div class="az">
+            <div class="az-lbl">Your word</div>
+            <div class="az-slots">
+              <div class="az-slot">A</div>
+              <div class="az-slot">L</div>
+              <div class="az-slot">P</div>
+              <div class="az-slot cur"></div>
+              <div class="az-slot emp">_</div>
+              <div class="az-slot emp">_</div>
+              <div class="az-slot emp">_</div>
+            </div>
+            <div class="az-acts">
+              <div class="az-btn">⌫ Clear</div>
+              <div class="az-btn">⟳ Shuffle</div>
+              <div class="az-btn sub">↵ Submit</div>
+            </div>
+          </div>
+          <div class="stats-rib">
+            <div class="stat-c"><div class="stat-v" style="color:var(--accent)">14</div><div class="stat-l">Found</div></div>
+            <div class="stat-c"><div class="stat-v">5×</div><div class="stat-l">Combo</div></div>
+            <div class="stat-c"><div class="stat-v" style="color:var(--accent)">+320</div><div class="stat-l">Last</div></div>
+            <div class="stat-c"><div class="stat-v">3</div><div class="stat-l">Left</div></div>
+          </div>
+          <div class="hint-bar">
+            <div class="hint-lbl">Hints</div>
+            <div class="hint-pips">
+              <div class="hpip letter">A</div>
+              <div class="hpip used">💡</div>
+              <div class="hpip used">💡</div>
+            </div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:0.1em;margin-left:auto">1 LEFT</div>
+          </div>
+          <div class="dict-panel">
+            <div class="dict-hdr">
+              <div class="dict-title">Words Found · Round 7</div>
+              <div class="dict-count" style="color:var(--accent)">14 words</div>
+            </div>
+            <div class="dict-list">
+              <div class="dict-entry new"><div class="dict-word">ALPHABET</div><div class="dict-pts" style="color:var(--accent)">+200</div><div class="dict-def">Letters in order</div></div>
+              <div class="dict-entry"><div class="dict-word">PORTABLE</div><div class="dict-pts">+180</div><div class="dict-def">Capable of being carried</div></div>
+              <div class="dict-entry"><div class="dict-word">TEMPLATE</div><div class="dict-pts">+175</div><div class="dict-def">A pattern or mould</div></div>
+              <div class="dict-entry"><div class="dict-word">BETA</div><div class="dict-pts">+50</div><div class="dict-def">Second Greek letter</div></div>
+              <div class="dict-entry"><div class="dict-word">ALPHA</div><div class="dict-pts">+60</div><div class="dict-def">First Greek letter</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="hi"><div class="hbar"></div></div>
+      </div>
+    </div>
+
+    <!-- ── COMPONENT CLOSE-UPS ── -->
+    <div class="phone-unit">
+      <div class="ph-cap">Components Close-up</div>
+      <div class="phone" style="height:auto;padding:28px 24px">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--ink-30);text-transform:uppercase;margin-bottom:13px">Letter Tile · 3 States · 42×48 pt</div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <div class="ltile"><div class="ltile-ch">A</div><div class="ltile-v">1</div></div>
+          <div class="ltile sel"><div class="ltile-ch">B</div><div class="ltile-v">3</div></div>
+          <div class="ltile used"><div class="ltile-ch">C</div><div class="ltile-v">3</div></div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:center;margin-left:5px">
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border:1px solid var(--ink-10);border-radius:1px"></div><span style="font-family:var(--mono);font-size:9px;color:var(--ink-60)">Default</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border:1px solid var(--accent);background:var(--accent-faint);border-radius:1px"></div><span style="font-family:var(--mono);font-size:9px;color:var(--ink-60)">Selected</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border:1px solid var(--ink-10);border-radius:1px;opacity:0.28"></div><span style="font-family:var(--mono);font-size:9px;color:var(--ink-60)">Used</span></div>
+          </div>
+        </div>
+        <div style="width:100%;height:0.5px;background:var(--ink-10);margin:16px 0"></div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--ink-30);text-transform:uppercase;margin-bottom:10px">Timer Ring · 3 States</div>
+        <div style="display:flex;gap:16px;margin-bottom:8px">
+          <div style="text-align:center">
+            <svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg)"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--ink-10)" stroke-width="2.5"/><circle cx="26" cy="26" r="22" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="138.2" stroke-dashoffset="14" stroke-linecap="round"/></svg>
+            <div style="margin-top:-36px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--green)">48</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--ink-30);letter-spacing:0.1em;margin-top:2px">SAFE</div>
+          </div>
+          <div style="text-align:center">
+            <svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg)"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--ink-10)" stroke-width="2.5"/><circle cx="26" cy="26" r="22" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="138.2" stroke-dashoffset="69" stroke-linecap="round"/></svg>
+            <div style="margin-top:-36px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--amber)">22</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--ink-30);letter-spacing:0.1em;margin-top:2px">MID</div>
+          </div>
+          <div style="text-align:center">
+            <svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg)"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--ink-10)" stroke-width="2.5"/><circle cx="26" cy="26" r="22" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="138.2" stroke-dashoffset="122" stroke-linecap="round"/></svg>
+            <div style="margin-top:-36px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent)">07</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--ink-30);letter-spacing:0.1em;margin-top:2px">CRITICAL</div>
+          </div>
+        </div>
+        <div style="width:100%;height:0.5px;background:var(--ink-10);margin:16px 0"></div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--ink-30);text-transform:uppercase;margin-bottom:10px">Answer Slot States</div>
+        <div style="display:flex;gap:5px;align-items:flex-end;margin-bottom:8px">
+          <div class="az-slot">A</div>
+          <div class="az-slot">L</div>
+          <div class="az-slot cur" style="border-bottom-color:var(--accent)"></div>
+          <div class="az-slot emp">_</div>
+          <div class="az-slot emp">_</div>
+        </div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--ink-30);letter-spacing:0.06em">Ink = filled · Accent = cursor · Ghost = empty</div>
+        <div style="width:100%;height:0.5px;background:var(--ink-10);margin:16px 0"></div>
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--ink-30);text-transform:uppercase;margin-bottom:10px">Virtual Gift Reward Card</div>
+        <div style="border:0.5px solid var(--ink-10);border-radius:10px;padding:13px;display:flex;align-items:center;gap:10px">
+          <div style="width:44px;height:44px;border:0.5px solid var(--accent-line);border-radius:8px;background:var(--accent-faint);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🎁</div>
+          <div>
+            <div style="font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink)">Gift Unlocked</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--ink-60);letter-spacing:0.06em;margin-top:2px">SCORE 2,000+ · HARD WORK</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:0.06em;margin-top:3px">TAP TO CLAIM →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end row 2 -->
+
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<div style="margin-top:89px;border-top:1px solid var(--ink);padding-top:21px;display:flex;justify-content:space-between;align-items:baseline">
+  <div style="font-family:var(--serif);font-size:32px;letter-spacing:-0.04em;color:var(--ink)">LEXO<span style="color:var(--accent)">.</span></div>
+  <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--ink-30);text-align:right;line-height:1.9">UI KIT v1.0 · SWISS DESIGN SYSTEM<br>iPHONE 14 · 390×844 PT<br>IBM PLEX + DM SERIF · GOLDEN RATIO φ</div>
+</div>
+
+</div><!-- .page -->
+</body>
+</html>
